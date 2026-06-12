@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedSync | Enterprise AI Clinical Telemetry Platform</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="MedSync is a premium healthcare technology platform aggregating real-time biometric telemetry, secure FHIR databases, and predictive analytics into an investor-ready clinical console.">
+    <meta name="keywords" content="healthtech, EHR integration, FHIR, medical visualization, clinical OS, telemetry">
+    <meta property="og:title" content="MedSync | Unified Healthcare Intelligence">
+    <meta property="og:description" content="Streamline hospital data and telemetry with modern, high-throughput FHIR integration.">
+    
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Three.js Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <!-- JS Application Script -->
+    <script src="app.js" defer></script>
+</head>
+<body>
+
+    <!-- Floating Background Particles Canvas -->
+    <canvas id="bg-particles"></canvas>
+
+    <!-- Sticky Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="brand">MedSync<span>.</span></a>
+            <div class="nav-links">
+                <a href="#features">Features</a>
+                <a href="#showcase">Platform</a>
+                <a href="#workflow">Workflow</a>
+                <a href="#pricing">Pricing</a>
+                <a href="#faq">FAQ</a>
+            </div>
+            <div class="nav-actions">
+                <span class="system-status-indicator">
+                    <span class="status-dot"></span> System Normal
+                </span>
+                <a href="#cta" class="nav-btn">Request Demo</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-container">
+            <div class="hero-content">
+                <span class="badge reveal">NEXT-GEN CLINICAL OS</span>
+                <h1 class="reveal delay-1">Unify Clinical Data. <br><span>Streamline Care.</span></h1>
+                <p class="reveal delay-2">
+                    MedSync OS aggregates real-time biometric telemetry, secure FHIR patient records, and predictive diagnostics into a unified clinical command console. Built for modern enterprise hospital systems.
+                </p>
+                <div class="hero-ctas reveal delay-3">
+                    <a href="#cta" class="btn btn-primary">Deploy Platform Node</a>
+                    <a href="#showcase" class="btn btn-secondary">Watch Telemetry Demo</a>
+                </div>
+            </div>
+            
+            <div class="hero-visual-wrapper reveal delay-2">
+                <!-- Three.js Canvas container for rotating medical body -->
+                <div id="hero-3d-container">
+                    <canvas id="hero-canvas"></canvas>
+                </div>
+                
+                <!-- Floating Glassmorphic Telemetry Cards -->
+                <div class="floating-card card-top" style="--orbit-delay: 0s;">
+                    <div class="card-glow"></div>
+                    <div class="card-inner">
+                        <span class="dot-active"></span>
+                        <div class="info">
+                            <span class="card-title">ECG STREAM</span>
+                            <span class="card-val" id="hero-pulse-val">72 BPM</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="floating-card card-mid" style="--orbit-delay: -3s;">
+                    <div class="card-glow"></div>
+                    <div class="card-inner">
+                        <span class="status-icon">✔</span>
+                        <div class="info">
+                            <span class="card-title">SECURE FHIR NODE</span>
+                            <span class="card-val" style="color: var(--color-cyan);">ACTIVE SYNC</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="floating-card card-bot" style="--orbit-delay: -6s;">
+                    <div class="card-glow"></div>
+                    <div class="card-inner">
+                        <span class="status-icon-warn">▲</span>
+                        <div class="info">
+                            <span class="card-title">LATENCY MATRIX</span>
+                            <span class="card-val">0.02ms SPEED</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust Metrics Section -->
+    <section class="metrics-section">
+        <div class="metrics-container">
+            <div class="metric-item reveal">
+                <div class="metric-num" data-target="2.4" data-suffix="B+">$0.0B+</div>
+                <div class="metric-label">Claims Processed</div>
+            </div>
+            <div class="metric-item reveal delay-1">
+                <div class="metric-num" data-target="99.99" data-suffix="%">0.00%</div>
+                <div class="metric-label">Node Uptime SLA</div>
+            </div>
+            <div class="metric-item reveal delay-2">
+                <div class="metric-num" data-target="12.8" data-suffix="M+">0.0M+</div>
+                <div class="metric-label">Synced EHR Profiles</div>
+            </div>
+            <div class="metric-item reveal delay-3">
+                <div class="metric-num" data-target="450" data-suffix="+">0+</div>
+                <div class="metric-label">Partner Clinical Systems</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bento Grid Features Section -->
+    <section id="features" class="features-section">
+        <div class="section-header reveal">
+            <span class="badge">PLATFORM CAPABILITIES</span>
+            <h2>Architected for Elite <span>Clinical Control</span></h2>
+            <p>Our distributed architecture processes millions of concurrent data streams while maintaining absolute FHIR compliance.</p>
+        </div>
+        
+        <div class="bento-grid">
+            <!-- Large Main Grid Item -->
+            <div class="bento-card card-large reveal">
+                <div class="card-content">
+                    <span class="card-icon">⚡</span>
+                    <h3>Real-time Biometric Routing</h3>
+                    <p>Transmit millisecond-level telemetry directly from wearable IoT sensors directly to central ICU telemetry boards without frame loss.</p>
+                </div>
+                <div class="card-graphic-container">
+                    <canvas id="bento-ecg-canvas"></canvas>
+                </div>
+            </div>
+
+            <!-- Normal Grid Item 1 -->
+            <div class="bento-card reveal delay-1">
+                <div class="card-content">
+                    <span class="card-icon">🛡️</span>
+                    <h3>HIPAA Compliance Ledger</h3>
+                    <p>Every transaction, fetch, and record mutation is sealed in an audit-ready, cryptographically verified event ledger.</p>
+                </div>
+            </div>
+
+            <!-- Normal Grid Item 2 -->
+            <div class="bento-card reveal delay-2">
+                <div class="card-content">
+                    <span class="card-icon">🧠</span>
+                    <h3>AI Diagnostic Co-Pilot</h3>
+                    <p>Machine learning risk classifiers compute readmission probabilities and flag sepsis risk hours before clinical onset.</p>
+                </div>
+            </div>
+
+            <!-- Large Grid Item 2 -->
+            <div class="bento-card card-medium reveal">
+                <div class="card-content">
+                    <span class="card-icon">🔗</span>
+                    <h3>Unified FHIR Sync Engine</h3>
+                    <p>Native HL7 and FHIR gateway synchronizers tie records instantly across legacy EHR installations including Epic and Cerner systems.</p>
+                </div>
+                <div class="card-visual-list">
+                    <div class="sync-row"><span>EPIC HYPERSPACE</span> <span class="sync-status">CONNECTED</span></div>
+                    <div class="sync-row"><span>CERNER MILLENNIUM</span> <span class="sync-status">CONNECTED</span></div>
+                    <div class="sync-row"><span>ALLSCRIPTS INTEGRATOR</span> <span class="sync-status">CONNECTED</span></div>
+                </div>
+            </div>
+
+            <!-- Normal Grid Item 3 -->
+            <div class="bento-card reveal delay-3">
+                <div class="card-content">
+                    <span class="card-icon">🌐</span>
+                    <h3>Decentralized Nodes</h3>
+                    <p>Host local edge caches for high-availability backup systems to guarantee uptime even during offline events.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Showcase (Interactive Dashboard) -->
+    <section id="showcase" class="showcase-section">
+        <div class="section-header reveal">
+            <span class="badge">PRODUCT CONSOLE</span>
+            <h2>Intuitive Interfaces for <span>Complex Systems</span></h2>
+            <p>Switch between client modules designed specifically for clinical specialists, hospital networks, and IT administrators.</p>
+        </div>
+
+        <div class="showcase-tabs reveal">
+            <button class="tab-btn active" data-tab="clinician">Clinician Portal</button>
+            <button class="tab-btn" data-tab="telemetry">Telemetry Matrix</button>
+            <button class="tab-btn" data-tab="analytics">Analytics Engine</button>
+        </div>
+
+        <div class="showcase-display-wrapper reveal delay-1">
+            <div class="showcase-glass-hud">
+                <!-- HUD Chrome Bar -->
+                <div class="hud-chrome-bar">
+                    <div class="circles"><span class="c-red"></span><span class="c-yellow"></span><span class="c-green"></span></div>
+                    <div class="hud-address">console.medsync.com/cluster_08/portal</div>
+                    <div class="hud-node">NODE: US-EAST-01</div>
+                </div>
+                
+                <!-- HUD Console Content Area -->
+                <div class="hud-display-container">
+                    
+                    <!-- Clinician Portal View (Tab 1) -->
+                    <div class="tab-content active" id="tab-clinician">
+                        <div class="portal-grid">
+                            <aside class="portal-sidebar">
+                                <div class="user-block">
+                                    <div class="avatar">DR</div>
+                                    <div class="details">
+                                        <h4>Dr. Sarah Ross</h4>
+                                        <span>ICU Chief</span>
+                                    </div>
+                                </div>
+                                <ul class="portal-nav">
+                                    <li class="active">Patient Census</li>
+                                    <li>Alert Inbox</li>
+                                    <li>Telemetry Map</li>
+                                </ul>
+                            </aside>
+                            <main class="portal-main">
+                                <div class="portal-header-bar">
+                                    <h3>Critical Care Unit Census</h3>
+                                    <span class="pulse-tag"><span class="pulse-dot"></span> 8 Patients Monitored</span>
+                                </div>
+                                <div class="patient-list">
+                                    <div class="patient-row alert">
+                                        <div class="p-info">
+                                            <strong>Marcus Vance (Bed 04)</strong>
+                                            <span>Sepsis Alert - High Probability</span>
+                                        </div>
+                                        <div class="p-telemetry">
+                                            <span class="tele-val-bad">HR: 104 BPM</span>
+                                            <span class="tele-val">BP: 110/70</span>
+                                        </div>
+                                    </div>
+                                    <div class="patient-row">
+                                        <div class="p-info">
+                                            <strong>Elena Rostova (Bed 08)</strong>
+                                            <span>Recovering - Vital Matrix Stable</span>
+                                        </div>
+                                        <div class="p-telemetry">
+                                            <span class="tele-val">HR: 68 BPM</span>
+                                            <span class="tele-val">BP: 120/80</span>
+                                        </div>
+                                    </div>
+                                    <div class="patient-row">
+                                        <div class="p-info">
+                                            <strong>James Carter (Bed 12)</strong>
+                                            <span>Post-Op Monitoring</span>
+                                        </div>
+                                        <div class="p-telemetry">
+                                            <span class="tele-val">HR: 74 BPM</span>
+                                            <span class="tele-val">BP: 118/76</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </main>
+                        </div>
+                    </div>
+
+                    <!-- Telemetry Matrix View (Tab 2) -->
+                    <div class="tab-content" id="tab-telemetry">
+                        <div class="telemetry-view-grid">
+                            <div class="tele-chart-box">
+                                <div class="chart-header">
+                                    <h4>ACTIVE PATIENT TELEMETRY STREAM</h4>
+                                    <span class="pulse-bpm" id="live-bpm-value">74 BPM</span>
+                                </div>
+                                <canvas id="showcase-ecg-canvas"></canvas>
+                            </div>
+                            <div class="tele-sidebar-metrics">
+                                <div class="tele-metric">
+                                    <span class="m-label">OXYGEN SAT (SPO2)</span>
+                                    <span class="m-val" style="color: var(--color-cyan);">98%</span>
+                                </div>
+                                <div class="tele-metric">
+                                    <span class="m-label">RESPIRATION RATE</span>
+                                    <span class="m-val">16 bpm</span>
+                                </div>
+                                <div class="tele-metric">
+                                    <span class="m-label">MEAN ARTERIAL PRESSURE</span>
+                                    <span class="m-val">93 mmHg</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Analytics Engine View (Tab 3) -->
+                    <div class="tab-content" id="tab-analytics">
+                        <div class="analytics-layout">
+                            <div class="analytics-row">
+                                <div class="analytics-card">
+                                    <h4>READMISSION RISK RATIO</h4>
+                                    <span class="analytics-num" style="color: var(--color-gold);">14.2%</span>
+                                    <p>Decreased by 4.2% since FHIR Node v4 update.</p>
+                                </div>
+                                <div class="analytics-card">
+                                    <h4>AVERAGE ALERT RESPONSE</h4>
+                                    <span class="analytics-num">48 sec</span>
+                                    <p>Telemetry dispatching operating in target zone.</p>
+                                </div>
+                            </div>
+                            <div class="analytics-log-box">
+                                <h5>SYSTEM LOG STREAM</h5>
+                                <div class="anal-logs" id="showcase-log-container">
+                                    <!-- Logs populated dynamically -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works (Workflow Pipeline) -->
+    <section id="workflow" class="workflow-section">
+        <div class="section-header reveal">
+            <span class="badge">INTEGRATION ENGINE</span>
+            <h2>Integrated in <span>Four Seamless Steps</span></h2>
+            <p>From wearable sensors to physician dashboards, data is processed, indexed, and routed securely in milliseconds.</p>
+        </div>
+        
+        <div class="steps-container">
+            <div class="step-card reveal">
+                <div class="step-num">01</div>
+                <h4>Ingest Telemetry</h4>
+                <p>Direct IoT connection secures patient wearable telemetry streams using sub-second UDP transport layers.</p>
+            </div>
+            
+            <div class="step-card reveal delay-1">
+                <div class="step-num">02</div>
+                <h4>AI Indexing</h4>
+                <p>Diagnostic co-pilots scan data anomalies, cross-referencing records against risk predictors.</p>
+            </div>
+            
+            <div class="step-card reveal delay-2">
+                <div class="step-num">03</div>
+                <h4>FHIR Reconciliation</h4>
+                <p>Data mutations convert natively into standard FHIR resources, ensuring instant interoperability.</p>
+            </div>
+            
+            <div class="step-card reveal delay-3">
+                <div class="step-num">04</div>
+                <h4>Console Dispatch</h4>
+                <p>Physician HUD dashboards and hospital telemetry panels sync profiles simultaneously.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials-section">
+        <div class="section-header reveal">
+            <span class="badge">USER TESTIMONIALS</span>
+            <h2>Endorsed by <span>Healthcare Pioneers</span></h2>
+            <p>See why chief medical information officers trust MedSync to manage critical data channels.</p>
+        </div>
+        
+        <div class="testimonials-slider reveal delay-1">
+            <div class="testimonial-card">
+                <p>"MedSync resolved our telemetry latency issues. Seeing vital signs sync to FHIR files under a second has fundamentally upgraded clinical speeds."</p>
+                <div class="user">
+                    <strong>Dr. Alan Mercer</strong>
+                    <span>CMIO, Vanguard Healthcare</span>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <p>"The security ledger audit system gave our legal and IT compliance teams total peace of mind. Truly an investor-ready solution."</p>
+                <div class="user">
+                    <strong>Marcus Chen</strong>
+                    <span>CTO, St. Jude Medical Group</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="pricing-section">
+        <div class="section-header reveal">
+            <span class="badge">FLEXIBLE NODE PLANS</span>
+            <h2>Transparent Pricing for <span>Scale</span></h2>
+            <p>Deploy localized database nodes designed for private clinics, regional hospital networks, and massive healthcare hubs.</p>
+        </div>
+        
+        <div class="pricing-container">
+            <!-- Plan 1 -->
+            <div class="price-card reveal">
+                <div class="p-header">
+                    <h4>Clinic Node</h4>
+                    <span class="price">$149<span>/mo</span></span>
+                    <p>Designed for individual practitioner clinics and local medical labs.</p>
+                </div>
+                <ul class="features">
+                    <li>✔ 50 Active Patient Streams</li>
+                    <li>✔ Standard FHIR Gateway sync</li>
+                    <li>✔ Basic AI Anomaly alerts</li>
+                    <li>✔ 99.9% Latency Guarantee</li>
+                </ul>
+                <a href="#cta" class="price-btn">Deploy Node</a>
+            </div>
+            
+            <!-- Plan 2 (Featured) -->
+            <div class="price-card featured reveal delay-1">
+                <div class="featured-badge">RECOMMENDED</div>
+                <div class="p-header">
+                    <h4>Cluster Hub</h4>
+                    <span class="price">$499<span>/mo</span></span>
+                    <p>Perfect for multi-department regional hospitals and surgical centers.</p>
+                </div>
+                <ul class="features">
+                    <li>✔ 500 Active Patient Streams</li>
+                    <li>✔ Unified Epic/Cerner Sync</li>
+                    <li>✔ Advanced AI Diagnostic assist</li>
+                    <li>✔ 99.99% Node Uptime SLA</li>
+                    <li>✔ 24/7 Priority Support Node</li>
+                </ul>
+                <a href="#cta" class="price-btn">Deploy Cluster</a>
+            </div>
+            
+            <!-- Plan 3 -->
+            <div class="price-card reveal delay-2">
+                <div class="p-header">
+                    <h4>Enterprise Network</h4>
+                    <span class="price">Custom</span>
+                    <p>Bespoke cluster configurations built for nationwide medical grids.</p>
+                </div>
+                <ul class="features">
+                    <li>✔ Unlimited Patient Streams</li>
+                    <li>✔ Hybrid Edge Node deployment</li>
+                    <li>✔ Dedicated HIPAA Cryptographic Ledger</li>
+                    <li>✔ Zero Latency Direct Routing</li>
+                    <li>✔ Dedicated IT Integration Team</li>
+                </ul>
+                <a href="#cta" class="price-btn">Contact Sales Grid</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="faq-section">
+        <div class="section-header reveal">
+            <span class="badge">FAQ CONSOLE</span>
+            <h2>Frequently Asked <span>Questions</span></h2>
+            <p>Resolve immediate questions about security pipelines, integration timelines, and compliance structures.</p>
+        </div>
+        
+        <div class="faq-container reveal delay-1">
+            <div class="faq-item">
+                <button class="faq-question">How does MedSync guarantee HIPAA compliance?</button>
+                <div class="faq-answer">
+                    <p>All data is encrypted in transit using TLS 1.3 and at rest with AES-256 keys. Mutations are logged on a cryptographically verifiable ledger, mapping each read/write transaction to an authorized clinical identity key.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">What EHR databases do you sync natively with?</button>
+                <div class="faq-answer">
+                    <p>MedSync provides direct integration with Epic Hyperspace, Cerner Millennium, Allscripts, and Athenahealth databases. Our adapters convert custom databases into standard FHIR records dynamically.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">What is the integration timeline for a new hospital?</button>
+                <div class="faq-answer">
+                    <p>Clinic Nodes can be deployed in under 24 hours. Enterprise network integrations generally require 2-4 weeks, including custom ledger mapping, security drills, and training for local IT operators.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Massive CTA Banner -->
+    <section id="cta" class="cta-section">
+        <div class="cta-inner reveal">
+            <div class="cta-bg-gradient"></div>
+            <div class="cta-content">
+                <h2>Deploy MedSync OS Today</h2>
+                <p>Empower clinical teams with real-time vitals, seamless EHR synchronization, and elite-level diagnostics console interfaces.</p>
+                <form class="cta-form" onsubmit="alert('Thank you! Our integration team will contact you shortly.'); return false;">
+                    <input type="email" placeholder="Enter clinical email address" required>
+                    <button type="submit" class="form-btn">Initialize Connection</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Professional Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <a href="#" class="brand">MedSync<span>.</span></a>
+                <p>Enterprise clinical command systems, transforming real-time patient telemetry routing.</p>
+                <div class="status-grid">
+                    <div class="status-row">
+                        <span class="status-dot"></span>
+                        <span>MedSync Global Network: Operational</span>
+                    </div>
+                    <div class="status-row">
+                        <span class="status-dot"></span>
+                        <span>FHIR Syncer Sync: Active</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-links">
+                <div class="footer-col">
+                    <h5>Platform</h5>
+                    <a href="#features">Capabilities</a>
+                    <a href="#showcase">Dashboard Console</a>
+                    <a href="#workflow">HL7 Sync Gateway</a>
+                </div>
+                <div class="footer-col">
+                    <h5>Compliance</h5>
+                    <a href="#">HIPAA Security</a>
+                    <a href="#">SOC2 Audit Reports</a>
+                    <a href="#">FDA Class II Telemetry</a>
+                </div>
+                <div class="footer-col">
+                    <h5>Enterprise</h5>
+                    <a href="#pricing">Node Pricing</a>
+                    <a href="#">Clinical Partners</a>
+                    <a href="#cta">Contact Integration Team</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 MedSync Technologies, Inc. All rights reserved. Epic, Cerner and other trademarks belong to their respective holders.</p>
+            <div class="legal-links">
+                <a href="#">Privacy Protocol</a>
+                <a href="#">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
